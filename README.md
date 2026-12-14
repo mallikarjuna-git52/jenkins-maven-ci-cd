@@ -104,6 +104,13 @@ Jenkins Pipeline Post Actions
 - Executed the Jenkins Pipeline and verified successful post-action execution through Console Output.
 - Verified GitHub SCM synchronization after updating the Jenkinsfile.
 
+### Day 4 – December 14
+- Added custom environment variables in Jenkins Pipeline.
+- Used built-in Jenkins environment variables.
+- Implemented Pipeline parameters using choice parameter.
+- Tested Build with Parameters using QA environment.
+- Verified successful Maven Build, Test and Package stages.
+
 **Pipeline stages:**
 
 | Stage | Description |
