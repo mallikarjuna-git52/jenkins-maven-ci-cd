@@ -1,5 +1,10 @@
 pipeline {
     agent any
+    environment {
+    APP_NAME = 'maven-practice'
+    ENVIRONMENT = 'DEV'
+    APP_VERSION = '1.0'
+}
 
     stages {
         stage('Checkout') {
@@ -10,6 +15,9 @@ pipeline {
 
         stage('Build') {
             steps {
+		echo "Application: ${APP_NAME}"
+                echo "Environment: ${ENVIRONMENT}"
+                echo "Version: ${APP_VERSION}"
                 sh 'mvn clean compile'
             }
         }
