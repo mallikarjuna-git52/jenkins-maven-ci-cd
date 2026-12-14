@@ -18,6 +18,11 @@ pipeline {
 		echo "Application: ${APP_NAME}"
                 echo "Environment: ${ENVIRONMENT}"
                 echo "Version: ${APP_VERSION}"
+		echo "Build Number: ${BUILD_NUMBER}"
+                echo "Build ID: ${BUILD_ID}"
+                echo "Job Name: ${JOB_NAME}"
+                echo "Workspace: ${WORKSPACE}"
+                echo "Build URL: ${BUILD_URL}"
                 sh 'mvn clean compile'
             }
         }
