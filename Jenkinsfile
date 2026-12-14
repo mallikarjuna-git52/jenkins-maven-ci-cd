@@ -5,6 +5,13 @@ pipeline {
     ENVIRONMENT = 'DEV'
     APP_VERSION = '1.0'
 }
+	parameters {
+    choice(
+        name: 'DEPLOY_ENV',
+        choices: ['DEV', 'QA', 'PROD'],
+        description: 'Select deployment environment'
+    )
+}
 
     stages {
         stage('Checkout') {
@@ -23,6 +30,7 @@ pipeline {
                 echo "Job Name: ${JOB_NAME}"
                 echo "Workspace: ${WORKSPACE}"
                 echo "Build URL: ${BUILD_URL}"
+		echo "Selected Environment: ${params.DEPLOY_ENV}"
                 sh 'mvn clean compile'
             }
         }
