@@ -8,4 +8,8 @@ public class App {
         System.out.println("Jenkins Poll SCM automatic build test!");
         System.out.println("Learning GitHub Webhooks with Jenkins!");
     }
+
+    public static int add(int a, int b) {
+        return a + b;
+    }
 }
