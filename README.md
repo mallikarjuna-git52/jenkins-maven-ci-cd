@@ -120,6 +120,8 @@ Jenkins Pipeline Post Actions
 - Accessed credentials securely inside shell commands.
 - Configured Jenkins Git installation using `/usr/bin/git`.
 - Verified successful Jenkins Pipeline execution (Build #12).
+- Created the first Java JUnit test class.
+- Integrated JUnit testing into the Maven project and verified successful test execution through the Jenkins Pipeline.
 
 **Pipeline stages:**
 
