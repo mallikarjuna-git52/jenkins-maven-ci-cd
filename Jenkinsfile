@@ -43,6 +43,7 @@ pipeline {
                 )]) {
                     echo 'Secret text credential loaded successfully'
                     echo "API token is available: ${API_TOKEN != ''}"
+		    sh 'if [ -n "$API_TOKEN" ]; then echo "Secret is available to shell"; fi'
                 }
             }
         }
