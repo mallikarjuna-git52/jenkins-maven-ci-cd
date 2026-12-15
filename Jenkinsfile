@@ -19,6 +19,18 @@ pipeline {
                 echo 'Checking out source code'
             }
         }
+	stage('Credentials Demo') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'github-credentials',
+            usernameVariable: 'GIT_USERNAME',
+            passwordVariable: 'GIT_TOKEN'
+        )]) {
+            echo 'GitHub credentials loaded successfully'
+            echo "GitHub Username: ${GIT_USERNAME}"
+        }
+    }
+}
 
         stage('Build') {
             steps {
