@@ -111,6 +111,16 @@ Jenkins Pipeline Post Actions
 - Tested Build with Parameters using QA environment.
 - Verified successful Maven Build, Test and Package stages.
 
+### Day 5 – December 15
+- Created Jenkins Global Credentials for GitHub authentication.
+- Configured GitHub credentials in Pipeline SCM.
+- Implemented Username and Password credential binding using `withCredentials`.
+- Created and used Secret Text credentials for API tokens.
+- Verified secret masking in Jenkins Console Output.
+- Accessed credentials securely inside shell commands.
+- Configured Jenkins Git installation using `/usr/bin/git`.
+- Verified successful Jenkins Pipeline execution (Build #12).
+
 **Pipeline stages:**
 
 | Stage | Description |
