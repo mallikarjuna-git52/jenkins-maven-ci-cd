@@ -1,17 +1,19 @@
 pipeline {
     agent any
+
     environment {
-    APP_NAME = 'maven-practice'
-    ENVIRONMENT = 'DEV'
-    APP_VERSION = '1.0'
-}
-	parameters {
-    choice(
-        name: 'DEPLOY_ENV',
-        choices: ['DEV', 'QA', 'PROD'],
-        description: 'Select deployment environment'
-    )
-}
+        APP_NAME = 'maven-practice'
+        ENVIRONMENT = 'DEV'
+        APP_VERSION = '1.0'
+    }
+
+    parameters {
+        choice(
+            name: 'DEPLOY_ENV',
+            choices: ['DEV', 'QA', 'PROD'],
+            description: 'Select deployment environment'
+        )
+    }
 
     stages {
         stage('Checkout') {
@@ -19,30 +21,44 @@ pipeline {
                 echo 'Checking out source code'
             }
         }
-	stage('Credentials Demo') {
-    steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'github-credentials',
-            usernameVariable: 'GIT_USERNAME',
-            passwordVariable: 'GIT_TOKEN'
-        )]) {
-            echo 'GitHub credentials loaded successfully'
-            echo "GitHub Username: ${GIT_USERNAME}"
+
+        stage('Credentials Demo') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'github-credentials',
+                    usernameVariable: 'GIT_USERNAME',
+                    passwordVariable: 'GIT_TOKEN'
+                )]) {
+                    echo 'GitHub credentials loaded successfully'
+                    echo "GitHub Username: ${GIT_USERNAME}"
+                }
+            }
         }
-    }
-}
+
+        stage('Secret Text Demo') {
+            steps {
+                withCredentials([string(
+                    credentialsId: 'demo-api-token',
+                    variable: 'API_TOKEN'
+                )]) {
+                    echo 'Secret text credential loaded successfully'
+                    echo "API token is available: ${API_TOKEN != ''}"
+                }
+            }
+        }
 
         stage('Build') {
             steps {
-		echo "Application: ${APP_NAME}"
+                echo "Application: ${APP_NAME}"
                 echo "Environment: ${ENVIRONMENT}"
                 echo "Version: ${APP_VERSION}"
-		echo "Build Number: ${BUILD_NUMBER}"
+                echo "Build Number: ${BUILD_NUMBER}"
                 echo "Build ID: ${BUILD_ID}"
                 echo "Job Name: ${JOB_NAME}"
                 echo "Workspace: ${WORKSPACE}"
                 echo "Build URL: ${BUILD_URL}"
-		echo "Selected Environment: ${params.DEPLOY_ENV}"
+                echo "Selected Environment: ${params.DEPLOY_ENV}"
+
                 sh 'mvn clean compile'
             }
         }
@@ -59,16 +75,20 @@ pipeline {
             }
         }
     }
+
     post {
         always {
             echo 'Pipeline execution completed.'
         }
+
         success {
             echo 'Build successful!'
         }
+
         failure {
             echo 'Build failed!'
         }
+
         cleanup {
             echo 'Cleaning up after pipeline execution.'
         }
