@@ -75,12 +75,6 @@ pipeline {
                 sh 'mvn package'
             }
         }
-	stage('Error Demo') {
-    steps {
-        echo 'Testing Jenkins error step'
-        error('Intentional pipeline failure for learning')
-       }
-    }
  }
 
     post {
