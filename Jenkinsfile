@@ -21,12 +21,6 @@ pipeline {
                 echo 'Checking out source code'
             }
         }
-	stage('Abort Demo') {
-    steps {
-        echo 'Pipeline is running. You can abort now!'
-        sleep(time: 60, unit: 'SECONDS')
-       }
-     }
 
         stage('Credentials Demo') {
             steps {
