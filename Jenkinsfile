@@ -75,6 +75,15 @@ pipeline {
                 sh 'mvn package'
             }
         }
+	stage('Timeout Demo') {
+    steps {
+        timeout(time: 30, unit: 'SECONDS') {
+            echo 'Starting a task with a 30-second timeout'
+            sleep(time: 10, unit: 'SECONDS')
+            echo 'Task completed within timeout!'
+        }
+    }
+}
  }
 
     post {
