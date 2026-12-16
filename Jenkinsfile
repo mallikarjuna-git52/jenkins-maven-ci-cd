@@ -94,5 +94,8 @@ pipeline {
         cleanup {
             echo 'Cleaning up after pipeline execution.'
         }
+	unstable {
+    	    echo 'Build is unstable. Please check test results.'
+        }
     }
 }
