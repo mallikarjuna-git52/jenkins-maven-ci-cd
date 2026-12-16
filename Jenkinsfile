@@ -75,14 +75,6 @@ pipeline {
                 sh 'mvn package'
             }
         }
-	stage('Retry Demo') {
-    steps {
-        retry(3) {
-            echo 'Executing operation with retry'
-            sh 'exit 1'
-        }
-    }
-}
  }
 
     post {
