@@ -75,12 +75,11 @@ pipeline {
                 sh 'mvn package'
             }
         }
-	stage('Timeout Demo') {
+	stage('Retry Demo') {
     steps {
-        timeout(time: 30, unit: 'SECONDS') {
-            echo 'Starting a task with a 30-second timeout'
-            sleep(time: 10, unit: 'SECONDS')
-            echo 'Task completed within timeout!'
+        retry(3) {
+            echo 'Executing operation with retry'
+            sh 'exit 1'
         }
     }
 }
