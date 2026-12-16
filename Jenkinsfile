@@ -100,5 +100,8 @@ pipeline {
 	changed {
             echo 'Build status has changed compared to the previous build.'
         }
+	aborted {
+            echo 'Pipeline was manually aborted!'
+        }
     }
 }
