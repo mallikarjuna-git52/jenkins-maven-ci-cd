@@ -75,6 +75,14 @@ pipeline {
                 sh 'mvn package'
             }
         }
+	stage('CatchError Demo') {
+    steps {
+        catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+            echo 'Simulating a recoverable failure'
+            error('Intentional error handled by catchError')
+        }
+    }
+}
  }
 
     post {
