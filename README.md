@@ -104,14 +104,14 @@ Jenkins Pipeline Post Actions
 - Executed the Jenkins Pipeline and verified successful post-action execution through Console Output.
 - Verified GitHub SCM synchronization after updating the Jenkinsfile.
 
-### Day 4 – December 14
+### Day 4 – December 14, 2026
 - Added custom environment variables in Jenkins Pipeline.
 - Used built-in Jenkins environment variables.
 - Implemented Pipeline parameters using choice parameter.
 - Tested Build with Parameters using QA environment.
 - Verified successful Maven Build, Test and Package stages.
 
-### Day 5 – December 15
+### Day 5 – December 15, 2026
 - Created Jenkins Global Credentials for GitHub authentication.
 - Configured GitHub credentials in Pipeline SCM.
 - Implemented Username and Password credential binding using `withCredentials`.
@@ -122,6 +122,45 @@ Jenkins Pipeline Post Actions
 - Verified successful Jenkins Pipeline execution (Build #12).
 - Created the first Java JUnit test class.
 - Integrated JUnit testing into the Maven project and verified successful test execution through the Jenkins Pipeline.
+
+### Day 6 – December 16, 2026
+
+**Topics Completed: Jenkins Pipeline Advanced Concepts**
+
+1. **JUnit Integration**
+   - Created a Java test class using JUnit.
+   - Integrated test execution with Jenkins.
+   - Published test reports using the Jenkins `junit` step.
+   - Verified successful test results.
+
+2. **Jenkins Post Conditions**
+   - Practised `always`, `success`, `failure`, `unstable`, `changed`, `aborted`, and `cleanup`.
+   - Verified post-action execution during successful, failed, and aborted builds.
+
+3. **Jenkins Error Step**
+   - Used the `error()` step to intentionally fail a pipeline.
+   - Observed Jenkins build failure behaviour.
+
+4. **Groovy Try-Catch**
+   - Used `try-catch` to handle pipeline exceptions.
+   - Verified that a caught exception allows the pipeline to continue.
+
+5. **Jenkins catchError**
+   - Practised handling errors using `catchError`.
+   - Understood the difference between stage result and overall build result.
+   - Verified an UNSTABLE build result.
+
+6. **Jenkins Timeout**
+   - Used the `timeout()` step to limit execution time.
+   - Practised controlling long-running pipeline operations.
+
+7. **Jenkins Retry**
+   - Used the `retry()` step to execute a failed operation multiple times.
+   - Verified that `retry(3)` allows a maximum of three attempts.
+
+**Outcome:** Completed hands-on practice of Jenkins pipeline error handling, post conditions, test reporting, timeout, and retry mechanisms.
+
+All temporary demo stages were removed after testing, leaving the Jenkinsfile clean.
 
 **Pipeline stages:**
 
