@@ -97,5 +97,8 @@ pipeline {
 	unstable {
     	    echo 'Build is unstable. Please check test results.'
         }
+	changed {
+            echo 'Build status has changed compared to the previous build.'
+        }
     }
 }
