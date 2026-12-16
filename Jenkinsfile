@@ -75,19 +75,6 @@ pipeline {
                 sh 'mvn package'
             }
         }
-	stage('Try Catch Demo') {
-    steps {
-        script {
-            try {
-                echo 'Starting risky operation'
-                error('Something went wrong!')
-            }
-            catch (Exception e) {
-                echo "Exception handled: ${e.getMessage()}"
-            }
-        }
-    }
-}
  }
 
     post {
