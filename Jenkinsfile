@@ -64,11 +64,24 @@ pipeline {
             }
         }
 
-        stage('Test') {
+stage('Parallel Checks') {
+    parallel {
+        stage('Unit Tests') {
             steps {
+                echo 'Running Unit Tests'
                 sh 'mvn test'
             }
         }
+
+        stage('Environment Check') {
+            steps {
+                echo 'Checking Java Environment'
+                sh 'java -version'
+                sh 'mvn -version'
+            }
+        }
+    }
+}
 
         stage('Package') {
             steps {
