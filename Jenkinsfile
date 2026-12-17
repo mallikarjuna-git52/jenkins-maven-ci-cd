@@ -110,16 +110,22 @@ stage('Parallel Checks') {
             }
         }
 
-        stage('Deploy to PROD') {
-            when {
-                expression {
-                    params.DEPLOY_ENV == 'PROD'
-                }
-            }
-            steps {
-                echo 'Deploying application to PROD environment'
-            }
+stage('Deploy to PROD') {
+    when {
+        expression {
+            params.DEPLOY_ENV == 'PROD'
         }
+    }
+    input {
+        message 'Do you approve deployment to PROD?'
+        ok 'Approve Deployment'
+        submitterParameter 'APPROVED_BY'
+    }
+    steps {
+        echo "Deployment approved by: ${APPROVED_BY}"
+        echo 'Deploying application to PROD environment'
+    }
+}
  }
 
     post {
