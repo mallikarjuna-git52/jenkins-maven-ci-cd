@@ -162,6 +162,38 @@ Jenkins Pipeline Post Actions
 
 All temporary demo stages were removed after testing, leaving the Jenkinsfile clean.
 
+## 🚀 Day 7 – December 17, 2026
+
+1. **⚡ Parallel Stages**
+   - Implemented parallel execution using the Declarative Pipeline `parallel` directive.
+   - Created independent Unit Tests and Environment Check branches.
+   - Verified parallel execution through Jenkins Console Output.
+
+2. **🔀 Conditional Execution Using `when`**
+   - Practised the Jenkins `when` directive.
+   - Configured separate deployment stages for DEV, QA, and PROD environments.
+   - Used conditional expressions to execute only the selected environment's deployment stage.
+   - Verified that unselected deployment stages were skipped.
+
+3. **⚙️ Build Parameters**
+   - Configured a choice parameter named `DEPLOY_ENV`.
+   - Added DEV, QA, and PROD environment options.
+   - Used `params.DEPLOY_ENV` to control pipeline execution.
+   - Successfully tested all three environment selections.
+
+4. **🔐 Manual Approval Using `input`**
+   - Implemented a manual approval step before PROD deployment.
+   - Configured a custom approval message and approval button.
+   - Verified that Jenkins pauses pipeline execution and waits for manual approval.
+   - Tested the approval workflow successfully.
+
+5. **👤 Approver Identification**
+   - Used `submitterParameter` to capture the approver's identity.
+   - Displayed the approver's name in Jenkins Console Output.
+   - Verified successful PROD-stage execution after approval.
+
+**🏆 Outcome:** Successfully implemented and tested parallel execution, parameter-based conditional deployment, and manual production approval using Jenkins Declarative Pipeline. Deployment steps currently use simulated `echo` commands.
+
 **Pipeline stages:**
 
 | Stage | Description |
