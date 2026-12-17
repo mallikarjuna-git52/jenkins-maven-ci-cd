@@ -88,6 +88,38 @@ stage('Parallel Checks') {
                 sh 'mvn package'
             }
         }
+	        stage('Deploy to DEV') {
+            when {
+                expression {
+                    params.DEPLOY_ENV == 'DEV'
+                }
+            }
+            steps {
+                echo 'Deploying application to DEV environment'
+            }
+        }
+
+        stage('Deploy to QA') {
+            when {
+                expression {
+                    params.DEPLOY_ENV == 'QA'
+                }
+            }
+            steps {
+                echo 'Deploying application to QA environment'
+            }
+        }
+
+        stage('Deploy to PROD') {
+            when {
+                expression {
+                    params.DEPLOY_ENV == 'PROD'
+                }
+            }
+            steps {
+                echo 'Deploying application to PROD environment'
+            }
+        }
  }
 
     post {
