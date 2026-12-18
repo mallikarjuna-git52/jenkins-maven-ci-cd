@@ -194,6 +194,16 @@ All temporary demo stages were removed after testing, leaving the Jenkinsfile cl
 
 **🏆 Outcome:** Successfully implemented and tested parallel execution, parameter-based conditional deployment, and manual production approval using Jenkins Declarative Pipeline. Deployment steps currently use simulated `echo` commands.
 
+### Day 8 – December 18, 2026: Jenkins Environment Variables
+
+- Learned Jenkins built-in and custom environment variables.
+- Practised `env` vs `params`.
+- Displayed build information (BUILD_NUMBER, JOB_NAME, BUILD_URL).
+- Implemented conditional deployment using `when`.
+- Fixed conditional PROD approval using `input`.
+
+**Result:** Jenkins Build #30 – SUCCESS. DEV deployment verified without PROD approval.
+
 **Pipeline stages:**
 
 | Stage | Description |
