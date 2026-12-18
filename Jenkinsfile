@@ -125,6 +125,9 @@ stage('Deploy to PROD') {
         echo "Production deployment approved for ${params.DEPLOY_ENV}"
         echo "Deployment approved by: ${env.APPROVED_BY}"
         echo 'Deploying application to PROD environment'
+	echo "Job Name: ${env.JOB_NAME}"
+	echo "Build Number: ${env.BUILD_NUMBER}"
+	echo "Deployment Environment: ${params.DEPLOY_ENV}"
     }
 }
  }
