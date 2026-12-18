@@ -116,18 +116,19 @@ stage('Deploy to PROD') {
             params.DEPLOY_ENV == 'PROD'
         }
     }
-    input {
-        message 'Do you approve deployment to PROD?'
-        ok 'Approve Deployment'
-        submitterParameter 'APPROVED_BY'
-    }
     steps {
-        echo "Production deployment approved for ${params.DEPLOY_ENV}"
-        echo "Deployment approved by: ${env.APPROVED_BY}"
+        script {
+            def approver = input(
+                message: 'Do you approve deployment to PROD?',
+                ok: 'Approve Deployment',
+                submitterParameter: 'APPROVED_BY'
+            )
+
+            echo "Production deployment approved"
+            echo "Deployment approved by: ${approver}"
+        }
+
         echo 'Deploying application to PROD environment'
-	echo "Job Name: ${env.JOB_NAME}"
-	echo "Build Number: ${env.BUILD_NUMBER}"
-	echo "Deployment Environment: ${params.DEPLOY_ENV}"
     }
 }
  }
