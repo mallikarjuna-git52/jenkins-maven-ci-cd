@@ -121,9 +121,9 @@ stage('Deploy to PROD') {
         ok 'Approve Deployment'
         submitterParameter 'APPROVED_BY'
     }
-	echo "Production deployment approved for ${params.DEPLOY_ENV}"
     steps {
-        echo "Deployment approved by: ${APPROVED_BY}"
+        echo "Production deployment approved for ${params.DEPLOY_ENV}"
+        echo "Deployment approved by: ${env.APPROVED_BY}"
         echo 'Deploying application to PROD environment'
     }
 }
