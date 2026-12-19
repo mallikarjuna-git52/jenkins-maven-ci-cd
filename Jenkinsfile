@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+    label 'linux-agent'
+}
 	    options {
         timestamps()
         buildDiscarder(logRotator(numToKeepStr: '10'))
