@@ -16,7 +16,7 @@ A hands-on DevOps project demonstrating Java application build automation using 
 
 ## GitHub Repository
 
-**Repository:** https://github.com/mallikarjuna-git52/maven-practice
+**Repository:** https://github.com/mallikarjuna-git52/jenkins-maven-ci-cd
 
 **Branch:** `main`
 
@@ -94,7 +94,7 @@ target/*.jar
   - Test
   - Package
 - Used Maven commands to compile, test and package the application.
-- Created a separate Jenkins Pipeline job named `maven-practice-pipeline`.
+- Created a separate Jenkins Pipeline job named `maven-practice-pipeline-scm`.
 - Configured Pipeline from SCM to retrieve the Jenkinsfile from GitHub.
 - Successfully executed the Declarative Pipeline.
 - Learned Jenkins Controller, Agent and Executor concepts.
@@ -223,7 +223,7 @@ All temporary demo stages were removed after testing, leaving the Jenkinsfile cl
    - Pushed the Jenkinsfile changes to GitHub.
 
 4. **🚀 Build Execution and Verification**
-   - Executed `maven-practice-pipeline` on `ubuntu-agent-1`.
+   - Executed `maven-practice-pipeline-scm` on `ubuntu-agent-1`.
    - Verified GitHub checkout and Jenkins credentials.
    - Verified Java 21 and Maven 3.8.7.
    - Successfully executed compilation, unit tests, and packaging.
@@ -258,8 +258,8 @@ Two Jenkins jobs are configured for this project.
 
 | Job Name | Type | Purpose |
 |---|---|---|
-| `maven-practice-ci` | Freestyle | Maven build, artifact archiving and automatic triggers |
-| `maven-practice-pipeline` | Pipeline | Executes the Jenkinsfile from GitHub |
+| `maven-practice-pipeline-inline` | Freestyle | Maven build, artifact archiving and automatic triggers |
+| `maven-practice-pipeline-scm` | Pipeline | Executes the Jenkinsfile from GitHub |
 
 ## Generated Artifact
 
