@@ -204,6 +204,33 @@ All temporary demo stages were removed after testing, leaving the Jenkinsfile cl
 
 **Result:** Jenkins Build #30 – SUCCESS. DEV deployment verified without PROD approval.
 
+### Day 9 – December 19, 2026: Jenkins Agents & Labels
+
+1. **🖥️ Jenkins Controller and Agent**
+   - Learned the difference between Jenkins Controller and Agent.
+   - Understood why agents are used for distributed builds.
+   - Created a separate Jenkins agent named `ubuntu-agent-1`.
+
+2. **⚙️ Agent Configuration**
+   - Configured agent label `linux-agent`.
+   - Configured one executor.
+   - Set the agent remote root directory.
+   - Connected the agent using the inbound WebSocket method.
+
+3. **🔗 Pipeline Agent Selection**
+   - Updated the Jenkinsfile to use the `linux-agent` label.
+   - Configured the pipeline to execute on the specific Jenkins agent.
+   - Pushed the Jenkinsfile changes to GitHub.
+
+4. **🚀 Build Execution and Verification**
+   - Executed `maven-practice-pipeline` on `ubuntu-agent-1`.
+   - Verified GitHub checkout and Jenkins credentials.
+   - Verified Java 21 and Maven 3.8.7.
+   - Successfully executed compilation, unit tests, and packaging.
+   - Verified all 3 unit tests passed.
+
+**🏆 Outcome:** Successfully configured a Jenkins inbound agent and executed the existing Maven CI/CD pipeline on `ubuntu-agent-1` using the `linux-agent` label. Jenkins Build #33 – SUCCESS.
+
 **Pipeline stages:**
 
 | Stage | Description |
