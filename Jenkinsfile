@@ -2,7 +2,7 @@ pipeline {
     agent {
     label 'linux-agent'
 }
-	    options {
+    options {
         timestamps()
         buildDiscarder(logRotator(numToKeepStr: '10'))
         disableConcurrentBuilds()
