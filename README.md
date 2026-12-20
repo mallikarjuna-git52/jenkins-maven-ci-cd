@@ -231,6 +231,35 @@ All temporary demo stages were removed after testing, leaving the Jenkinsfile cl
 
 **🏆 Outcome:** Successfully configured a Jenkins inbound agent and executed the existing Maven CI/CD pipeline on `ubuntu-agent-1` using the `linux-agent` label. Jenkins Build #33 – SUCCESS.
 
+### Day 10 – December 20, 2026: Jenkins Pipeline Tools Configuration
+
+1. **☕ JDK Configuration**
+   - Explored Jenkins Global Tool Configuration.
+   - Configured Java 21 under JDK installations.
+   - Set the JAVA_HOME path to `/usr/lib/jvm/java-21-openjdk-amd64`.
+   - Disabled automatic installation because Java was already installed on the Ubuntu agent.
+
+2. **⚙️ Jenkinsfile Tools Directive**
+   - Learned how to configure tools using the Declarative Pipeline `tools` directive.
+   - Added JDK and Maven configurations to the Jenkinsfile.
+
+```groovy
+tools {
+    jdk 'Java-21'
+    maven 'Maven-3.8.7'
+}
+```
+
+3. **🚀 Build Execution and Verification**
+   - Saved Jenkins Global Tool Configuration.
+   - Committed and pushed Jenkinsfile changes to GitHub.
+   - Executed the pipeline on `ubuntu-agent-1`.
+   - Verified Java version `21.0.13.1`.
+   - Successfully executed compilation, unit tests, and packaging.
+   - Verified all 3 unit tests passed.
+
+**🏆 Outcome:** Successfully configured JDK and Maven tools in Jenkins and integrated them into the Declarative Pipeline using the `tools` directive. Jenkins Build #37 – SUCCESS.
+
 **Pipeline stages:**
 
 | Stage | Description |
