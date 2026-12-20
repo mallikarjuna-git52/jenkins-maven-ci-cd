@@ -1,7 +1,13 @@
 pipeline {
     agent {
-    label 'linux-agent'
-}
+        label 'linux-agent'
+    }
+
+    tools {
+        jdk 'Java-21'
+        maven 'Maven-3.8.7'
+    }
+
     options {
         timestamps()
         buildDiscarder(logRotator(numToKeepStr: '10'))
