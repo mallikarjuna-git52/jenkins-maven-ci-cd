@@ -260,6 +260,40 @@ tools {
 
 **🏆 Outcome:** Successfully configured JDK and Maven tools in Jenkins and integrated them into the Declarative Pipeline using the `tools` directive. Jenkins Build #37 – SUCCESS.
 
+### Day 11 – December 21, 2026: Jenkins Shared Libraries
+
+1. **📚 Introduction to Jenkins Shared Libraries**
+   - Learned what Jenkins Shared Libraries are and why they are used.
+   - Explored reusable Groovy functions in Jenkins pipelines.
+   - Created a separate GitHub repository named `jenkins-shared-library`.
+   - Configured the Shared Library under Jenkins Global Pipeline Libraries.
+   - Configured the library name as `jenkins-shared-library` and default version as `main`.
+
+2. **⚙️ Creating Reusable Functions**
+   - Created the `vars/` directory for reusable pipeline functions.
+   - Implemented the following Groovy functions:
+
+   **buildApp.groovy**
+   - Executes `mvn clean compile`.
+
+   **testApp.groovy**
+   - Executes `mvn test`.
+
+   **deployApp.groovy**
+   - Accepts an environment parameter.
+   - Simulates application deployment.
+
+3. **🚀 Shared Library Integration**
+   - Imported the Shared Library using the `@Library` annotation.
+   - Integrated reusable functions into a Declarative Pipeline.
+   - Configured GitHub checkout using Jenkins credentials.
+   - Executed the pipeline on `ubuntu-agent-1`.
+   - Successfully executed Checkout, Build, Test, and Deploy to DEV stages.
+   - Verified all 3 unit tests passed with 0 failures.
+   - Committed and pushed Shared Library functions to GitHub.
+
+**🏆 Outcome:** Successfully created, configured, and integrated a Jenkins Shared Library with reusable Build, Test, and Deploy functions. Complete pipeline execution – SUCCESS.
+
 **Pipeline stages:**
 
 | Stage | Description |
