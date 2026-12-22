@@ -294,6 +294,38 @@ tools {
 
 **🏆 Outcome:** Successfully created, configured, and integrated a Jenkins Shared Library with reusable Build, Test, and Deploy functions. Complete pipeline execution – SUCCESS.
 
+### Day 12 – December 22, 2026: Jenkins Pipeline Best Practices and Shared Libraries
+
+1. **Parameterized Shared Library Functions**
+   - Enhanced `buildApp.groovy` to accept customizable Maven goals.
+   - Enhanced `testApp.groovy` to accept customizable test goals.
+   - Implemented default parameter values for reusable functions.
+
+2. **Deployment Validation**
+   - Added environment validation in `deployApp.groovy`.
+   - Restricted deployment environments to DEV, QA, and PROD.
+   - Implemented error handling for invalid environments.
+
+3. **Shared Library Integration**
+   - Integrated the global Jenkins Shared Library into the Maven Jenkinsfile.
+   - Replaced direct Maven build and test commands with reusable functions.
+   - Integrated `deployApp()` into DEV, QA, and PROD deployment stages.
+   - Preserved the PROD manual approval mechanism.
+
+4. **GitHub Updates**
+   - Committed and pushed Shared Library enhancements.
+   - Committed and pushed Jenkinsfile integration changes.
+
+5. **Pipeline Verification**
+   - Successfully tested the DEV deployment pipeline.
+   - Successfully tested the QA deployment pipeline.
+   - Successfully tested the PROD pipeline with manual approval.
+   - Verified all 3 unit tests passed.
+
+**🏆 Outcome:** Successfully integrated parameterized Jenkins Shared Library functions into the Maven CI/CD pipeline and verified execution across DEV, QA, and PROD environments.
+
+**Note:** Deployment currently uses simulated `echo` commands rather than actual application deployment.
+
 **Pipeline stages:**
 
 | Stage | Description |
