@@ -1,3 +1,4 @@
+@Library('jenkins-shared-library') _
 pipeline {
     agent {
         label 'linux-agent'
@@ -73,7 +74,7 @@ pipeline {
                 echo "Build URL: ${BUILD_URL}"
                 echo "Selected Environment: ${params.DEPLOY_ENV}"
 
-                sh 'mvn clean compile'
+                buildApp('clean compile')
             }
         }
 
@@ -82,7 +83,7 @@ stage('Parallel Checks') {
         stage('Unit Tests') {
             steps {
                 echo 'Running Unit Tests'
-                sh 'mvn test'
+                testApp()
             }
         }
 
@@ -108,7 +109,7 @@ stage('Parallel Checks') {
                 }
             }
             steps {
-                echo 'Deploying application to DEV environment'
+                deployApp('DEV')
             }
         }
 
@@ -119,7 +120,7 @@ stage('Parallel Checks') {
                 }
             }
             steps {
-                echo 'Deploying application to QA environment'
+                deployApp('QA')
             }
         }
 
@@ -141,7 +142,7 @@ stage('Deploy to PROD') {
             echo "Deployment approved by: ${approver}"
         }
 
-        echo 'Deploying application to PROD environment'
+        deployApp('PROD')
     }
 }
  }
