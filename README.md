@@ -326,6 +326,35 @@ tools {
 
 **Note:** Deployment currently uses simulated `echo` commands rather than actual application deployment.
 
+### Day 13 – December 23, 2026: Groovy Classes in Jenkins Shared Libraries
+
+1. **📚 Understanding Groovy Structure**
+   - Learned why Jenkins Shared Libraries use the `.groovy` file extension.
+   - Understood the purpose of the `vars/` directory for reusable Pipeline functions.
+   - Learned how the `src/` directory is used to organize reusable Groovy classes.
+   - Understood how Jenkins exposes functions through the `call()` method.
+
+2. **⚙️ Creating a Reusable Groovy Class**
+   - Created the `src/com/devops/BuildHelper.groovy` class.
+   - Implemented reusable methods to retrieve the application name and version.
+   - Added `implements Serializable` to support Jenkins Pipeline serialization and checkpoint compatibility.
+
+3. **🚀 Shared Library Integration**
+   - Imported `BuildHelper` into `vars/buildApp.groovy`.
+   - Integrated the class to retrieve and display application details.
+   - Preserved parameterized Maven build goals with the default value `clean compile`.
+   - Verified the application name (`maven-practice`) and version (`1.0`) in Jenkins Console Output.
+
+4. **🔍 Pipeline Verification**
+   - Executed the Jenkins pipeline successfully after integrating the Groovy class.
+   - Verified Maven compilation and packaging.
+   - Verified all 3 unit tests passed with 0 failures.
+   - Confirmed the simulated DEV deployment completed successfully.
+   - Verified QA and PROD stages were skipped as expected based on pipeline conditions.
+   - Committed and pushed the Serializable Groovy class update to GitHub.
+
+**🏆 Outcome:** Successfully created and integrated a reusable Groovy class into the Jenkins Shared Library, preserved parameterized build functionality, and verified successful pipeline execution.
+
 **Pipeline stages:**
 
 | Stage | Description |
