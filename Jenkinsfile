@@ -35,6 +35,13 @@ pipeline {
                 echo 'Checking out source code'
             }
         }
+	stage('Load Application Configuration') {
+    steps {
+        script {
+            loadAppConfig()
+        }
+    }
+}
 
         stage('Credentials Demo') {
             steps {
