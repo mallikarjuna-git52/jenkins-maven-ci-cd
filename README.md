@@ -355,6 +355,31 @@ tools {
 
 **🏆 Outcome:** Successfully created and integrated a reusable Groovy class into the Jenkins Shared Library, preserved parameterized build functionality, and verified successful pipeline execution.
 
+### Day 14 – December 24, 2026: Jenkins Shared Library Resources
+
+1. **Created a resource-based configuration**
+   - Created `resources/com/devops/app-config.json` in the Jenkins Shared Library.
+   - Stored application name, version, environment, Java version, and Maven version.
+
+2. **Implemented configuration loading**
+   - Created `vars/loadAppConfig.groovy`.
+   - Used `libraryResource()` to load the JSON resource.
+   - Used Groovy `JsonSlurper` to parse the configuration.
+   - Printed configuration details in the Jenkins console.
+
+3. **Integrated with the Jenkins Pipeline**
+   - Added the `Load Application Configuration` stage to the Jenkinsfile.
+   - Called the reusable `loadAppConfig()` function.
+
+4. **Validated the implementation**
+   - Successfully loaded the Shared Library.
+   - Verified all configuration values in the Jenkins console.
+   - Maven build and all 3 unit tests passed.
+   - DEV deployment completed successfully.
+   - Jenkins build #45 result: **SUCCESS**.
+
+**Outcome:** Learned how to manage external resources in Jenkins Shared Libraries and load JSON configuration dynamically using `libraryResource()`.
+
 **Pipeline stages:**
 
 | Stage | Description |
