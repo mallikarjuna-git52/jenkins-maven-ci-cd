@@ -400,6 +400,32 @@ tools {
 
 **Outcome:** Successfully implemented and verified Jenkins artifact archiving and fingerprinting.
 
+### Day 15 – Part 2 – December 25, 2026: Jenkins Stash and Unstash
+
+1. **Jenkins Stash**
+   - Learned how Jenkins `stash` temporarily stores files for reuse in other pipeline stages.
+   - Added the `stash` step to the Jenkins pipeline.
+   - Configured a stash named `app-artifact` to store `target/*.jar`.
+   - Successfully stashed the generated application JAR.
+
+2. **Jenkins Unstash**
+   - Learned how Jenkins `unstash` retrieves previously stashed files into the current workspace.
+   - Added the `unstash` step to the Jenkins pipeline.
+   - Retrieved the `app-artifact` stash successfully.
+   - Verified the retrieved JAR using `ls -lh target/*.jar`.
+   - Learned that stash and unstash can transfer files between different Jenkins agents within the same pipeline execution.
+
+3. **Pipeline Verification**
+   - Committed and pushed the Jenkinsfile changes to GitHub.
+   - Triggered Jenkins Build #50.
+   - Verified successful Stash Artifacts and Unstash Artifacts stages.
+   - Confirmed that the generated JAR was retrieved successfully.
+   - Verified artifact archiving and fingerprinting.
+   - Confirmed all 3 unit tests passed.
+   - Confirmed DEV deployment completed successfully.
+
+**Outcome:** Successfully implemented, documented, and verified Jenkins stash and unstash functionality in the Maven CI/CD pipeline.
+
 **Pipeline stages:**
 
 | Stage | Description |
