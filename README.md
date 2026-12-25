@@ -380,6 +380,26 @@ tools {
 
 **Outcome:** Learned how to manage external resources in Jenkins Shared Libraries and load JSON configuration dynamically using `libraryResource()`.
 
+### Day 15 – December 25, 2026: Jenkins Artifact Archiving and Fingerprinting
+
+1. **Artifact Archiving**
+   - Learned how Jenkins archives build artifacts.
+   - Added the `archiveArtifacts` step to the Jenkins pipeline.
+   - Configured artifact archiving after the Package stage.
+   - Archived `target/*.jar` successfully.
+
+2. **Artifact Fingerprinting**
+   - Learned how Jenkins fingerprints help track artifacts across builds.
+   - Enabled fingerprinting using `fingerprint: true`.
+   - Verified the JAR fingerprint in the Jenkins build.
+
+3. **Pipeline Verification**
+   - Triggered a new Jenkins build after enabling fingerprinting.
+   - Verified successful artifact archiving and fingerprint recording.
+   - Confirmed DEV deployment completed successfully.
+
+**Outcome:** Successfully implemented and verified Jenkins artifact archiving and fingerprinting.
+
 **Pipeline stages:**
 
 | Stage | Description |
