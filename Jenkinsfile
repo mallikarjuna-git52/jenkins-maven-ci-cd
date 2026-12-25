@@ -109,6 +109,23 @@ stage('Parallel Checks') {
                 sh 'mvn package'
             }
         }
+	stage('Stash Artifacts') {
+    steps {
+        stash name: 'app-artifact',
+              includes: 'target/*.jar'
+
+        echo 'Application artifacts stashed successfully'
+    }
+}
+	stage('Unstash Artifacts') {
+    steps {
+        unstash 'app-artifact'
+
+        echo 'Application artifacts retrieved successfully'
+
+        sh 'ls -lh target/*.jar'
+    }
+}
 	stage('Archive Artifacts') {
     steps {
         archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
