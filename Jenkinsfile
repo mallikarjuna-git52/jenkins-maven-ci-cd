@@ -84,6 +84,11 @@ pipeline {
                 buildApp('clean compile')
             }
         }
+stage('Archive Artifacts') {
+    steps {
+        archiveArtifacts artifacts: 'target/*.jar'
+    }
+}
 
 stage('Parallel Checks') {
     parallel {
