@@ -111,7 +111,7 @@ stage('Parallel Checks') {
         }
 	stage('Archive Artifacts') {
     steps {
-        archiveArtifacts artifacts: 'target/*.jar'
+        archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
     }
 }
 	        stage('Deploy to DEV') {
