@@ -84,11 +84,6 @@ pipeline {
                 buildApp('clean compile')
             }
         }
-stage('Archive Artifacts') {
-    steps {
-        archiveArtifacts artifacts: 'target/*.jar'
-    }
-}
 
 stage('Parallel Checks') {
     parallel {
@@ -114,6 +109,11 @@ stage('Parallel Checks') {
                 sh 'mvn package'
             }
         }
+	stage('Archive Artifacts') {
+    steps {
+        archiveArtifacts artifacts: 'target/*.jar'
+    }
+}
 	        stage('Deploy to DEV') {
             when {
                 expression {
