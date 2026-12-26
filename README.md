@@ -426,6 +426,42 @@ tools {
 
 **Outcome:** Successfully implemented, documented, and verified Jenkins stash and unstash functionality in the Maven CI/CD pipeline.
 
+### Day 16 – December 26, 2026: Jenkins Security and RBAC
+
+1. **Jenkins Security Fundamentals**
+   - Learned Jenkins security fundamentals.
+   - Understood Authentication and Authorization.
+   - Learned the difference between Security Realm and Authorization strategies.
+
+2. **Matrix-Based Security**
+   - Explored Jenkins Matrix-based Authorization.
+   - Configured Matrix-based security.
+   - Learned how Jenkins permissions can be assigned individually to users.
+   - Preserved administrator access using Overall → Administer.
+
+3. **User Management**
+   - Created three Jenkins users:
+     - `mallikarjuna` – Administrator
+     - `developer` – Developer
+     - `viewer` – Viewer
+   - Configured individual permissions for each user.
+
+4. **Permission Configuration**
+   - Administrator: Full Jenkins administrative access.
+   - Developer: Read and build permissions.
+   - Viewer: Read-only access.
+   - Restricted unauthorized administrative and job-management operations.
+
+5. **Security Verification**
+   - Verified Administrator access.
+   - Logged in as Developer and successfully triggered a Maven CI/CD pipeline build.
+   - Confirmed the Developer build completed successfully.
+   - Logged in as Viewer and verified dashboard and pipeline visibility.
+   - Confirmed Viewer could not trigger builds.
+   - Verified Jenkins administration access was denied to Viewer.
+
+**Outcome:** Successfully implemented and verified Jenkins Matrix-based security with separate Administrator, Developer, and Viewer access levels.
+
 **Pipeline stages:**
 
 | Stage | Description |
