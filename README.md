@@ -462,6 +462,46 @@ tools {
 
 **Outcome:** Successfully implemented and verified Jenkins Matrix-based security with separate Administrator, Developer, and Viewer access levels.
 
+### Day 17 – December 27, 2026: Jenkins Backup and Recovery
+
+1. **Jenkins Backup Fundamentals**
+   - Learned Jenkins backup and recovery fundamentals.
+   - Understood the importance of `JENKINS_HOME`.
+   - Identified important Jenkins configuration, jobs, plugins, credentials, secrets, and user data.
+   - Identified Jenkins home directory: `/var/lib/jenkins`.
+
+2. **Manual Jenkins Backup**
+   - Created a dedicated backup directory.
+   - Stopped Jenkins before taking a consistent backup.
+   - Created a compressed Jenkins backup using `tar`.
+   - Generated a 198 MB backup archive.
+   - Verified backup archive integrity.
+
+3. **Jenkins Recovery Simulation**
+   - Extracted the backup into a separate recovery-test directory.
+   - Verified restored Jenkins configuration files.
+   - Verified jobs, plugins, and directory structure.
+   - Confirmed important credential encryption keys and secrets were included.
+   - Performed recovery testing without modifying the original Jenkins installation.
+
+4. **Backup Automation**
+   - Created `backup-jenkins.sh` using Bash.
+   - Automated Jenkins stop and restart operations.
+   - Implemented backup archive creation and verification.
+   - Added error handling using `set -Eeuo pipefail` and `trap`.
+   - Implemented a seven-backup retention policy.
+   - Validated script syntax using `bash -n`.
+
+5. **Cron Automation and Verification**
+   - Learned Linux cron scheduling fundamentals.
+   - Configured a temporary cron job for testing.
+   - Successfully verified automatic backup execution at 6:53 AM.
+   - Confirmed the new backup archive was generated automatically.
+   - Removed the unnecessary scheduled job because the laptop is switched off overnight.
+   - Retained the backup script for manual execution whenever required.
+
+**Outcome:** Successfully created, verified, and tested a Jenkins backup and recovery process with Bash automation, backup verification, and seven-backup retention.
+
 **Pipeline stages:**
 
 | Stage | Description |
