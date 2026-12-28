@@ -131,21 +131,6 @@ stage('Parallel Checks') {
         archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
     }
 }
-
-	stage('Check Deployment Environment') {
-    steps {
-        sh '''
-            echo "Agent user:"
-            whoami
-
-            echo "Agent home:"
-            echo $HOME
-
-            echo "Deployment directory:"
-            ls -ld /home/user/apps/maven-practice
-        '''
-    }
-}
 	        stage('Deploy to DEV') {
             when {
                 expression {

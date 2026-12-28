@@ -502,6 +502,51 @@ tools {
 
 **Outcome:** Successfully created, verified, and tested a Jenkins backup and recovery process with Bash automation, backup verification, and seven-backup retention.
 
+### Day 18 – December 28, 2026: Actual Application Deployment
+
+1. **Executable JAR Configuration**
+   - Learned how Maven packages Java applications into executable JAR files.
+   - Inspected the existing Java application and Maven configuration.
+   - Configured `maven-jar-plugin` version `3.4.2` in `pom.xml`.
+   - Configured the JAR manifest with Main-Class: `com.devops.App`.
+   - Successfully generated `maven-practice-1.0-SNAPSHOT.jar`.
+   - Verified application execution using `java -jar`.
+
+2. **Deployment Environment Preparation**
+   - Identified the Jenkins agent execution user and home directory.
+   - Verified Jenkins agent runs as Linux user `user`.
+   - Identified the deployment target directory: `/home/user/apps/maven-practice`.
+   - Verified deployment directory permissions.
+   - Understood the relationship between Jenkins workspace and deployment directory.
+
+3. **Jenkins Shared Library Deployment**
+   - Inspected the existing `deployApp.groovy` shared library function.
+   - Replaced placeholder deployment logic with actual deployment commands.
+   - Implemented environment validation for DEV, QA, and PROD.
+   - Used `mkdir -p` to create the deployment directory.
+   - Used `cp` to copy the executable JAR into the deployment directory.
+   - Implemented `set -e` for command failure handling.
+   - Added deployment artifact listing using `ls -lh`.
+   - Committed and pushed the updated shared library to GitHub.
+
+4. **Jenkins Pipeline Deployment**
+   - Integrated actual deployment through the existing `deployApp('DEV')` function.
+   - Verified artifact availability using Jenkins Stash and Unstash.
+   - Retrieved the executable JAR from the Jenkins workspace.
+   - Archived the generated JAR and recorded fingerprints.
+   - Executed Jenkins Build #53 successfully.
+   - Verified the deployment stage copied the JAR into `/home/user/apps/maven-practice`.
+   - Confirmed QA and PROD stages were skipped because DEV was selected.
+
+5. **Deployment Verification**
+   - Verified the deployed JAR exists in the target directory.
+   - Checked the deployed artifact size (2.4 KB).
+   - Executed the deployed application independently using `java -jar`.
+   - Confirmed all four expected application messages were printed.
+   - Removed the temporary deployment environment verification stage from the Jenkinsfile.
+
+**Outcome:** Successfully implemented and verified actual Java application deployment using Jenkins and a reusable Jenkins Shared Library. The executable JAR was deployed from the Jenkins agent workspace to a separate deployment directory and executed successfully.
+
 **Pipeline stages:**
 
 | Stage | Description |
