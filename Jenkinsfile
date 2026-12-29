@@ -103,6 +103,21 @@ stage('Parallel Checks') {
         }
     }
 }
+	        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    sh 'mvn sonar:sonar -Dsonar.projectKey=maven-practice'
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
 
         stage('Package') {
             steps {
