@@ -547,6 +547,55 @@ tools {
 
 **Outcome:** Successfully implemented and verified actual Java application deployment using Jenkins and a reusable Jenkins Shared Library. The executable JAR was deployed from the Jenkins agent workspace to a separate deployment directory and executed successfully.
 
+### Day 19 – December 29, 2026: SonarQube Integration
+
+1. **SonarQube Installation and Configuration**
+   - Learned the purpose of SonarQube in code quality analysis and continuous inspection.
+   - Understood how SonarQube identifies bugs, vulnerabilities, code smells, and code duplication.
+   - Installed SonarQube Community Build locally on Ubuntu.
+   - Created a dedicated Linux system user named `sonarqube`.
+   - Configured SonarQube memory settings to suit the laptop's available resources.
+   - Configured SonarQube as a systemd service for manual start and stop.
+   - Started SonarQube and verified its availability at `http://localhost:9000`.
+
+2. **SonarQube Authentication and Jenkins Integration**
+   - Accessed the SonarQube dashboard and completed initial administrator configuration.
+   - Generated a SonarQube authentication token for Jenkins integration.
+   - Created a Jenkins Secret Text credential with ID `sonar-token`.
+   - Installed the SonarQube Scanner Jenkins plugin.
+   - Configured the SonarQube server in Jenkins with the name `SonarQube-Local`.
+   - Configured the SonarQube Scanner installation in Jenkins with the name `SonarScanner`.
+   - Configured a Jenkins webhook endpoint in SonarQube for Quality Gate notifications.
+
+3. **Jenkins Pipeline SonarQube Analysis**
+   - Inspected the existing Jenkinsfile and identified the appropriate integration point.
+   - Added the `SonarQube Analysis` stage after the Parallel Checks stage.
+   - Integrated Maven SonarQube analysis using `withSonarQubeEnv('SonarQube-Local')`.
+   - Executed analysis using the Maven SonarQube plugin.
+   - Configured the SonarQube project key as `maven-practice`.
+   - Added the `Quality Gate` stage using `waitForQualityGate`.
+   - Configured a five-minute timeout for Quality Gate verification.
+   - Configured the pipeline to abort if the Quality Gate fails.
+
+4. **Analysis and Quality Gate Verification**
+   - Executed the Jenkins pipeline with SonarQube integration.
+   - Verified successful SonarQube environment configuration in Jenkins.
+   - Confirmed Maven successfully executed the SonarQube analysis.
+   - Verified that the analysis report was successfully submitted to SonarQube.
+   - Accessed the SonarQube project dashboard and verified the Quality Gate status.
+   - Confirmed the Quality Gate passed successfully.
+   - Verified zero Bugs, zero Vulnerabilities, and zero Code Smells.
+   - Confirmed the complete Jenkins pipeline finished successfully.
+
+5. **SonarQube Resource Management**
+   - Configured SonarQube to remain disabled during system startup.
+   - Practised starting and stopping SonarQube using systemd commands.
+   - Successfully stopped SonarQube after completing the practical.
+   - Verified that laptop memory availability improved after shutdown.
+   - Decided to retain the installation and start SonarQube only when required for practical sessions.
+
+**Outcome:** Successfully integrated SonarQube with Jenkins and implemented automated code quality analysis and Quality Gate verification. The Jenkins pipeline completed successfully, and the SonarQube dashboard reported a passed Quality Gate with zero Bugs, Vulnerabilities, and Code Smells.
+
 **Pipeline stages:**
 
 | Stage | Description |
