@@ -84,6 +84,23 @@ pipeline {
                 buildApp('clean compile')
             }
         }
+	stage('Verify Trivy on Jenkins Agent') {
+    steps {
+        sh '''
+            echo "Hostname:"
+            hostname
+
+            echo "Jenkins user:"
+            whoami
+
+            echo "Trivy location:"
+            command -v trivy
+
+            echo "Trivy version:"
+            trivy --version
+        '''
+    }
+}
 
 stage('Parallel Checks') {
     parallel {
