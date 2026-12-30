@@ -596,6 +596,58 @@ tools {
 
 **Outcome:** Successfully integrated SonarQube with Jenkins and implemented automated code quality analysis and Quality Gate verification. The Jenkins pipeline completed successfully, and the SonarQube dashboard reported a passed Quality Gate with zero Bugs, Vulnerabilities, and Code Smells.
 
+### Day 20 – December 30, 2026: Trivy Integration
+
+1. **Trivy Installation and Configuration**
+   - Learned the purpose of Trivy as an open-source vulnerability scanner.
+   - Understood how Trivy identifies vulnerabilities in operating system packages, application dependencies, container images, and filesystems.
+   - Installed Trivy 0.77.0 locally on Ubuntu.
+   - Verified the Trivy installation and version.
+   - Understood how Trivy maintains and uses its vulnerability database.
+   - Practised filesystem vulnerability scanning using `trivy fs`.
+   - Generated a vulnerability scan report in JSON format.
+   - Inspected the scan results and understood the vulnerability summary.
+
+2. **Trivy Filesystem Vulnerability Scanning**
+   - Executed a filesystem vulnerability scan against the Maven project.
+   - Used the `--scanners vuln` option to enable vulnerability scanning.
+   - Understood how Trivy detects Maven dependencies from `pom.xml`.
+   - Inspected Trivy's Maven dependency scanning results.
+   - Generated the JSON report using `--format json`.
+   - Saved the report as `trivy-report.json`.
+   - Verified that the scanned Maven dependency scope contained zero reported vulnerabilities.
+   - Understood that test-scoped Maven dependencies are not included in this POM scan.
+
+3. **Jenkins Agent Trivy Configuration**
+   - Verified Trivy availability on the Jenkins agent.
+   - Identified the Jenkins agent hostname and execution user.
+   - Verified the Trivy executable location as `/usr/bin/trivy`.
+   - Confirmed Trivy version 0.77.0 on the Jenkins agent.
+   - Verified that the Jenkins agent could access the Trivy vulnerability database.
+   - Added a `Verify Trivy on Jenkins Agent` stage to the Jenkinsfile.
+
+4. **Jenkins Pipeline Trivy Integration**
+   - Inspected the existing Jenkinsfile and identified the appropriate integration point.
+   - Added the `Trivy Vulnerability Scan` stage after the Trivy agent verification stage.
+   - Integrated Trivy filesystem vulnerability scanning into the Jenkins pipeline.
+   - Configured the pipeline to generate a terminal vulnerability summary.
+   - Configured the pipeline to generate `trivy-report.json`.
+   - Executed the Jenkins pipeline and verified successful Trivy scanning.
+   - Confirmed zero vulnerabilities in the scanned Maven POM dependency scope.
+   - Verified that the pipeline continued successfully after the Trivy scan.
+
+5. **Trivy Report Archiving and Verification**
+   - Updated the Jenkins `Archive Artifacts` stage to include the Trivy JSON report.
+   - Configured Jenkins to archive both `target/*.jar` and `trivy-report.json`.
+   - Enabled artifact fingerprinting using `fingerprint: true`.
+   - Committed and pushed the Jenkinsfile changes to GitHub.
+   - Executed the complete Jenkins pipeline.
+   - Verified successful application packaging and deployment to DEV.
+   - Confirmed that the Jenkins pipeline finished with `SUCCESS`.
+   - Verified that both `maven-practice-1.0-SNAPSHOT.jar` and `trivy-report.json` were available under Jenkins build artifacts.
+
+**Outcome:** Successfully integrated Trivy vulnerability scanning into the Jenkins CI/CD pipeline. Verified filesystem vulnerability scanning, generated a JSON security report, and configured Jenkins to archive both the application JAR and Trivy report. The complete Jenkins pipeline finished successfully, and both artifacts were verified in the Jenkins build.
+
 **Pipeline stages:**
 
 | Stage | Description |
