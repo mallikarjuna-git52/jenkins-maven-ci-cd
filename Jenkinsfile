@@ -101,6 +101,21 @@ pipeline {
         '''
     }
 }
+    stage('Trivy Vulnerability Scan') {
+        steps {
+            sh '''
+                echo "Starting Trivy filesystem vulnerability scan"
+
+                trivy fs --scanners vuln .
+
+                trivy fs --scanners vuln \
+                    --format json \
+                    --output trivy-report.json .
+
+                echo "Trivy scan completed"
+            '''
+        }
+    }
 
 stage('Parallel Checks') {
     parallel {
