@@ -175,7 +175,7 @@ stage('Parallel Checks') {
 }
 	stage('Archive Artifacts') {
     steps {
-        archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+        archiveArtifacts artifacts: 'target/*.jar, trivy-report.json', fingerprint: true
     }
 }
 	        stage('Deploy to DEV') {
