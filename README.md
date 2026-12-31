@@ -648,6 +648,30 @@ tools {
 
 **Outcome:** Successfully integrated Trivy vulnerability scanning into the Jenkins CI/CD pipeline. Verified filesystem vulnerability scanning, generated a JSON security report, and configured Jenkins to archive both the application JAR and Trivy report. The complete Jenkins pipeline finished successfully, and both artifacts were verified in the Jenkins build.
 
+### Day 21 – December 31, 2026: Checkmarx, JFrog Xray, SAST and SCA
+
+1. **SAST Fundamentals**
+   - Learned the purpose of Static Application Security Testing (SAST).
+   - Understood how SAST identifies security vulnerabilities in source code without executing the application.
+   - Learned about hardcoded credentials, SQL injection, and insecure coding practices.
+
+2. **SCA Fundamentals**
+   - Learned the purpose of Software Composition Analysis (SCA).
+   - Understood how SCA identifies vulnerabilities in third-party application dependencies.
+   - Learned about CVEs and vulnerable Maven libraries.
+
+3. **Checkmarx and JFrog Xray**
+   - Understood Checkmarx as a SAST security scanning tool.
+   - Understood JFrog Xray as an SCA and artifact security analysis tool.
+   - Learned the differences between SAST and SCA.
+
+4. **JFrog Xray vs Trivy**
+   - Understood that both tools can identify vulnerabilities in application dependencies.
+   - Learned that Trivy also supports filesystem, container image, IaC, and secret scanning.
+   - Understood the differences between JFrog Xray and Trivy.
+
+**Outcome:** Learned the fundamentals of SAST and SCA, understood the roles of Checkmarx and JFrog Xray, and compared JFrog Xray with Trivy. Completed the theoretical introduction and knowledge checks. Practical integration is pending.
+
 **Pipeline stages:**
 
 | Stage | Description |
