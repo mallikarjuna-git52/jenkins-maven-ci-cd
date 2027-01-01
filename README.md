@@ -672,6 +672,34 @@ tools {
 
 **Outcome:** Learned the fundamentals of SAST and SCA, understood the roles of Checkmarx and JFrog Xray, and compared JFrog Xray with Trivy. Completed the theoretical introduction and knowledge checks. Practical integration is pending.
 
+### Day 22 – January 1, 2027: SonarQube, Trivy, Checkmarx and JFrog Xray
+
+1. **SonarQube Fundamentals**
+   - Reviewed SonarQube as a code quality and static code analysis tool.
+   - Understood how SonarQube identifies bugs, code smells, and maintainability issues.
+   - Learned that SonarQube also provides security analysis, including security hotspots.
+
+2. **Trivy Fundamentals**
+   - Reviewed Trivy as a vulnerability and misconfiguration scanning tool.
+   - Understood how Trivy scans container images, filesystems, dependencies, and Infrastructure as Code (IaC).
+   - Learned how Trivy helps identify known vulnerabilities and security misconfigurations.
+
+3. **Checkmarx and JFrog Xray**
+   - Reviewed Checkmarx as a Static Application Security Testing (SAST) tool.
+   - Understood how Checkmarx identifies source-code vulnerabilities such as SQL injection and Cross-Site Scripting (XSS).
+   - Reviewed JFrog Xray as a Software Composition Analysis (SCA) and artifact security tool.
+   - Understood how JFrog Xray identifies vulnerable third-party dependencies, transitive dependencies, and license compliance issues.
+   - Learned how Jenkins pipelines can use these tools through plugins or CLI integrations.
+
+4. **Security Tools Comparison**
+   - Compared SonarQube, Trivy, Checkmarx, and JFrog Xray based on their primary purposes.
+   - Understood the differences between code quality analysis, vulnerability scanning, SAST, and SCA.
+   - Learned practical scenarios for selecting the appropriate tool in a CI/CD pipeline.
+   - Understood how these tools complement each other in a DevSecOps pipeline.
+
+5. **Jenkins Integration Concepts**
+   - Studied the high-level Jenkins pipeline flow
+
 **Pipeline stages:**
 
 | Stage | Description |
