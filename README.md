@@ -768,6 +768,17 @@ target/maven-practice-1.0-SNAPSHOT.jar
 The Freestyle job archives the generated JAR in Jenkins.
 
 ---
+---
+
+## 🎥 Project Demo
+
+### Jenkins CI/CD Pipeline – End-to-End Demonstration
+
+This video demonstrates the complete Jenkins CI/CD pipeline for a Java Maven application, including automated builds, unit testing, code quality analysis, security scanning, artifact archiving, and deployment.
+
+[![Jenkins CI/CD Project Demo](https://img.youtube.com/vi/BcAHK-a21R8/maxresdefault.jpg)](https://www.youtube.com/watch?v=BcAHK-a21R8)
+
+▶️ **[Watch the Complete Project Demonstration on YouTube](https://www.youtube.com/watch?v=BcAHK-a21R8)**
 
 ## Learning Methodology
 
