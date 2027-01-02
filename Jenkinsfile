@@ -135,10 +135,17 @@ stage('Parallel Checks') {
         }
     }
 }
+	stage('JaCoCo Coverage Report') {
+    steps {
+        echo 'Generating JaCoCo coverage report'
+        sh 'mvn jacoco:report'
+        sh 'ls -lh target/site/jacoco/jacoco.xml'
+    }
+}
 	        stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
-                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=maven-practice'
+sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=maven-practice -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'
                 }
             }
         }

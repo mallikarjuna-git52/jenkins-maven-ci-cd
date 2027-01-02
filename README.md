@@ -700,6 +700,32 @@ tools {
 5. **Jenkins Integration Concepts**
    - Studied the high-level Jenkins pipeline flow
 
+### Day 23 – January 2, 2027: Project Validation and JaCoCo Code Coverage Integration
+
+1. **JaCoCo Fundamentals**
+   - Learned about JaCoCo as a Java code coverage tool.
+   - Understood how JaCoCo measures instruction, line, branch, and method coverage.
+   - Learned how code coverage helps identify untested parts of an application.
+
+2. **Maven JaCoCo Integration**
+   - Added the JaCoCo Maven plugin (version 0.8.14) to the project's `pom.xml`.
+   - Configured the `prepare-agent` goal to collect code coverage data during test execution.
+   - Configured the `report` goal to generate coverage reports during the Maven `verify` phase.
+   - Successfully executed `mvn clean verify` with all three JUnit tests passing.
+
+3. **JaCoCo Coverage Reports**
+   - Generated HTML, CSV, and XML coverage reports.
+   - Reviewed the HTML report to understand covered and uncovered code.
+   - Verified the generated XML report at `target/site/jacoco/jacoco.xml`.
+   - Understood how test coverage helps improve application testing.
+
+4. **Jenkins Pipeline Integration**
+   - Added a JaCoCo Coverage Report stage to the Jenkins pipeline.
+   - Configured the stage to generate the JaCoCo XML coverage report after unit tests.
+   - Updated the SonarQube analysis command with the JaCoCo XML report path.
+   - Configured SonarQube to import coverage data from `target/site/jacoco/jacoco.xml`.
+   - Jenkins pipeline execution and SonarQube coverage import verification are pending.
+
 **Pipeline stages:**
 
 | Stage | Description |
