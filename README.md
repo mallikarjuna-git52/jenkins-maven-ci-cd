@@ -724,7 +724,8 @@ tools {
    - Configured the stage to generate the JaCoCo XML coverage report after unit tests.
    - Updated the SonarQube analysis command with the JaCoCo XML report path.
    - Configured SonarQube to import coverage data from `target/site/jacoco/jacoco.xml`.
-   - Jenkins pipeline execution and SonarQube coverage import verification are pending.
+   - Verified successful Jenkins pipeline execution and JaCoCo XML coverage import into SonarQube.
+   - Confirmed 14.3% code coverage in the SonarQube dashboard.
 
 **Pipeline stages:**
 
